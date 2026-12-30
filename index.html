@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#04120c" />
+    <meta name="description" content="Foreign Income Pack by Golden Reserve — a software-only workspace for Indian freelancers, creators, studios and agencies to reconcile foreign income: invoice-to-bank matching, FIRA/e-FIRA proof checklist, FX and fee-loss tracking, crypto-receipt log, and a CA-ready month-end pack. No custody, no money movement." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Foreign Income Pack — every foreign payment, matched to its proof" />
+    <meta property="og:description" content="Invoice-to-bank reconciliation, FIRA/e-FIRA checklist, FX/fee-loss tracking, crypto-receipt log and a CA-ready month-end pack for Indian freelancers, creators, studios and agencies. Software only — your money stays in your accounts." />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Foreign Income Pack — every foreign payment, matched to its proof" />
+    <meta name="twitter:description" content="Reconcile foreign income before month-end: invoices, bank credits, FIRA proof, FX losses and crypto receipts in one CA-ready pack." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304120c'/%3E%3Cpath d='M9 23V9h13v3.4h-9v3h7.6v3.4H13V23z' fill='%237ef0c1'/%3E%3Ccircle cx='23' cy='22' r='2.6' fill='%23e8c476'/%3E%3C/svg%3E" />
+    <title>Foreign Income Pack — Every Foreign Payment, Matched to Its Proof</title>
+    <style>
+      :root {
+        --bg: #04120c;
+        --bg-2: #071c12;
+        --panel: #0a2317;
+        --panel-2: #0d2b1d;
+        --line: rgba(126, 240, 193, 0.16);
+        --line-strong: rgba(126, 240, 193, 0.34);
+        --ink: #eef7f0;
+        --body: #cfe4d6;
+        --muted: #9dbfab;
+        --mint: #7ef0c1;
+        --mint-deep: #2fbf8f;
+        --gold: #e8c476;
+        --gold-ink: #2a1e05;
+        --danger: #ffb4a2;
+        --radius: 18px;
+        --max: 1180px;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 520px at 85% -120px, rgba(47, 191, 143, 0.20), transparent 62%),
+          radial-gradient(800px 460px at -160px 340px, rgba(232, 196, 118, 0.10), transparent 60%),
+          linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 46%, var(--bg) 100%);
+        color: var(--body);
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection { background: rgba(126, 240, 193, 0.32); color: #fff; }
+      a { color: var(--mint); }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      .skip-link {
+        position: absolute; left: 16px; top: -60px; z-index: 100;
+        background: var(--gold); color: var(--gold-ink); font-weight: 700;
+        padding: 10px 16px; border-radius: 10px; text-decoration: none;
+        transition: top 0.2s ease;
+      }
+      .skip-link:focus { top: 12px; }
+      .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+      /* ---------- Nav ---------- */
+      .nav {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(4, 18, 12, 0.86);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        max-width: var(--max); margin: 0 auto; padding: 12px 22px;
+        display: flex; align-items: center; gap: 26px;
+      }
+      .brand {
+        display: inline-flex; align-items: center; gap: 11px;
+        color: var(--ink); text-decoration: none; font-weight: 700;
+        letter-spacing: 0.01em; min-height: 44px; margin-right: auto;
+      }
+      .brand svg { flex: none; }
+      .brand small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+      .brand span { line-height: 1.15; }
+      .nav-links { display: flex; gap: 4px; }
+      .nav-links a {
+        color: var(--body); text-decoration: none; font-size: 15px; font-weight: 550;
+        padding: 10px 12px; border-radius: 10px; min-height: 44px;
+        display: inline-flex; align-items: center;
+      }
+      .nav-links a:hover { color: var(--mint); background: rgba(126, 240, 193, 0.08); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        font: inherit; font-weight: 700; font-size: 16px; line-height: 1.2;
+        padding: 14px 24px; min-height: 52px; border-radius: 999px;
+        border: 1px solid transparent; cursor: pointer; text-decoration: none;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn-gold { background: linear-gradient(180deg, #f2d491, var(--gold)); color: var(--gold-ink); box-shadow: 0 10px 28px rgba(232, 196, 118, 0.22); }
+      .btn-gold:hover { transform: translateY(-1px); }
+      .btn-ghost { background: transparent; color: var(--mint); border-color: var(--line-strong); }
+      .btn-ghost:hover { background: rgba(126, 240, 193, 0.09); }
+      .btn-nav { padding: 11px 20px; min-height: 46px; font-size: 15px; flex: none; }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; overflow: hidden; }
+      .hero::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background:
+          linear-gradient(rgba(126, 240, 193, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(126, 240, 193, 0.05) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(900px 560px at 70% 0%, #000 30%, transparent 78%);
+        -webkit-mask-image: radial-gradient(900px 560px at 70% 0%, #000 30%, transparent 78%);
+      }
+      .hero-grid {
+        position: relative; display: grid; grid-template-columns: 1.02fr 0.98fr;
+        gap: 54px; align-items: center; padding: 76px 0 84px;
+      }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        padding: 7px 15px; font-size: 13.5px; font-weight: 650; color: var(--mint);
+        background: rgba(126, 240, 193, 0.07);
+      }
+      .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+      h1, h2, h3 { color: var(--ink); font-family: var(--serif); font-weight: 600; }
+      h1 { font-size: clamp(40px, 5.6vw, 66px); line-height: 1.06; letter-spacing: -0.01em; margin: 24px 0 20px; }
+      h1 em { font-style: italic; color: var(--mint); }
+      h1 .gold { color: var(--gold); }
+      .lede { font-size: clamp(17.5px, 2vw, 20px); color: var(--body); max-width: 34em; margin: 0 0 30px; }
+      .lede strong { color: var(--ink); }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+      .trust-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 9px; padding: 0; margin: 0; }
+      .trust-chips li {
+        display: inline-flex; align-items: center; gap: 7px;
+        font-size: 14px; font-weight: 600; color: var(--body);
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px;
+        background: rgba(10, 35, 23, 0.55);
+      }
+      .trust-chips svg { flex: none; }
+
+      /* Sample dashboard */
+      .dash {
+        background: linear-gradient(165deg, var(--panel-2), var(--panel) 58%);
+        border: 1px solid var(--line-strong); border-radius: 24px;
+        padding: 24px; box-shadow: 0 34px 70px rgba(0, 0, 0, 0.45);
+      }
+      .dash-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+      .dash-title { font-weight: 700; color: var(--ink); font-size: 16px; }
+      .dash-title small { display: block; color: var(--muted); font-weight: 500; font-size: 13px; }
+      .sample-tag {
+        font-size: 11.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+        color: var(--gold-ink); background: var(--gold); border-radius: 999px; padding: 5px 11px;
+      }
+      .dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+      .stat { background: rgba(4, 18, 12, 0.55); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+      .stat b { display: block; font-size: 23px; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
+      .stat span { font-size: 12.5px; color: var(--muted); line-height: 1.35; display: block; margin-top: 3px; }
+      .stat .warn { color: var(--gold); }
+      .readiness { margin-bottom: 18px; }
+      .readiness-row { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); margin-bottom: 7px; }
+      .readiness-row b { color: var(--mint); }
+      .bar { height: 9px; border-radius: 99px; background: rgba(126, 240, 193, 0.14); overflow: hidden; }
+      .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--mint-deep), var(--mint)); }
+      .dash-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .dash-rows li {
+        display: flex; align-items: center; gap: 13px;
+        background: rgba(4, 18, 12, 0.55); border: 1px solid var(--line);
+        border-radius: 14px; padding: 13px 15px; font-size: 14.5px;
+      }
+      .dash-rows .who { flex: 1; min-width: 0; }
+      .dash-rows .who b { color: var(--ink); display: block; font-size: 15px; }
+      .dash-rows .who span { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+      .status { flex: none; font-size: 12px; font-weight: 750; border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+      .status-ok { color: #06281a; background: var(--mint); }
+      .status-pending { color: var(--gold); border: 1px solid rgba(232, 196, 118, 0.55); background: rgba(232, 196, 118, 0.10); }
+      .dash-foot { margin: 16px 2px 0; font-size: 13px; color: var(--muted); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 84px 0; }
+      .section-head { max-width: 760px; margin-bottom: 44px; }
+      .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+      h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.14; margin: 0 0 16px; }
+      h2 em { font-style: italic; color: var(--mint); }
+      .section-head p { margin: 0; font-size: 18px; color: var(--body); }
+      .alt { background: rgba(7, 28, 18, 0.55); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+      .pain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 58px; }
+      .pain {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; background: rgba(10, 35, 23, 0.45);
+      }
+      .pain .num { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 20px; }
+      .pain h3 { font-size: 19px; margin: 8px 0 8px; font-family: var(--sans); font-weight: 700; }
+      .pain p { margin: 0; font-size: 15px; color: var(--muted); }
+
+      .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .feature {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px; background: linear-gradient(170deg, var(--panel-2), var(--panel));
+      }
+      .feature .icon {
+        width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
+        background: rgba(126, 240, 193, 0.10); border: 1px solid var(--line-strong); margin-bottom: 16px;
+      }
+      .feature h3 { font-size: 20px; margin: 0 0 9px; font-family: var(--sans); font-weight: 700; }
+      .feature p { margin: 0; font-size: 15.5px; color: var(--body); }
+
+      /* Workflow */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+      .step { position: relative; padding: 28px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(10, 35, 23, 0.45); }
+      .step::before {
+        counter-increment: step; content: counter(step);
+        display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+        background: var(--gold); color: var(--gold-ink); font-weight: 800; font-size: 18px; margin-bottom: 16px;
+      }
+      .step h3 { font-size: 19px; margin: 0 0 8px; font-family: var(--sans); font-weight: 700; }
+      .step p { margin: 0; font-size: 15px; color: var(--muted); }
+
+      /* Revenue model */
+      .model-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: start; }
+      .calc {
+        border: 1px solid var(--line-strong); border-radius: 24px; padding: 28px;
+        background: linear-gradient(165deg, var(--panel-2), var(--panel) 60%);
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.4);
+      }
+      .calc h3 { font-family: var(--sans); font-weight: 750; font-size: 19px; margin: 0 0 4px; }
+      .calc .calc-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; }
+      .scenarios { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; }
+      .chip-btn {
+        font: inherit; font-size: 14px; font-weight: 650; cursor: pointer;
+        color: var(--body); background: rgba(4, 18, 12, 0.55);
+        border: 1px solid var(--line-strong); border-radius: 999px; padding: 10px 16px; min-height: 44px;
+      }
+      .chip-btn:hover { color: var(--mint); }
+      .chip-btn[aria-pressed="true"] { background: var(--mint); color: #06281a; border-color: var(--mint); }
+      .field { margin-bottom: 20px; }
+      .field-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 8px; }
+      .field label { font-weight: 650; color: var(--ink); font-size: 15.5px; }
+      .field .hint { display: block; font-weight: 450; color: var(--muted); font-size: 13px; }
+      .num-input {
+        width: 128px; flex: none; font: inherit; font-weight: 700; font-size: 16px;
+        color: var(--ink); background: rgba(4, 18, 12, 0.7);
+        border: 1px solid var(--line-strong); border-radius: 11px; padding: 10px 12px;
+        text-align: right; font-variant-numeric: tabular-nums; min-height: 46px;
+      }
+      input[type="range"] { width: 100%; accent-color: var(--mint-deep); min-height: 36px; cursor: pointer; }
+      .calc-out { border-top: 1px dashed var(--line-strong); padding-top: 20px; margin-top: 4px; }
+      .equation { font-size: 15.5px; color: var(--muted); margin: 0 0 14px; font-variant-numeric: tabular-nums; }
+      .equation b { color: var(--ink); }
+      .mrr-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+      .mrr-box { flex: 1 1 160px; background: rgba(4, 18, 12, 0.6); border: 1px solid var(--line); border-radius: 15px; padding: 16px; }
+      .mrr-box b { display: block; font-size: clamp(24px, 3.4vw, 32px); color: var(--ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .mrr-box.gold-box b { color: var(--gold); }
+      .mrr-box span { font-size: 13px; color: var(--muted); }
+      .goal-row { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); margin-bottom: 7px; }
+      .goal-row b { color: var(--gold); }
+      .bar-gold i { background: linear-gradient(90deg, #c79a3f, var(--gold)); }
+      .calc-notes { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 7px; font-size: 14px; color: var(--muted); }
+      .calc-notes li { padding-left: 20px; position: relative; }
+      .calc-notes li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
+      .model-copy p { font-size: 17.5px; margin: 0 0 18px; }
+      .model-copy strong { color: var(--ink); }
+      .truth-box {
+        border: 1px solid rgba(232, 196, 118, 0.45); background: rgba(232, 196, 118, 0.07);
+        border-radius: var(--radius); padding: 22px 24px; margin-top: 24px;
+      }
+      .truth-box h3 { font-family: var(--sans); font-weight: 750; font-size: 17px; margin: 0 0 8px; color: var(--gold); }
+      .truth-box p { margin: 0; font-size: 15.5px; }
+
+      /* Pricing */
+      .toggle-wrap { display: flex; justify-content: center; margin-bottom: 36px; }
+      .toggle {
+        display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px;
+        border: 1px solid var(--line-strong); background: rgba(4, 18, 12, 0.6);
+      }
+      .toggle button {
+        font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+        border: 0; border-radius: 999px; padding: 11px 22px; min-height: 46px;
+        background: transparent; color: var(--muted);
+      }
+      .toggle button[aria-pressed="true"] { background: var(--mint); color: #06281a; }
+      .toggle .save { color: var(--gold); font-weight: 750; }
+      .toggle button[aria-pressed="true"] .save { color: #6b4d08; }
+      .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+      .plan {
+        display: flex; flex-direction: column; position: relative;
+        border: 1px solid var(--line); border-radius: 22px; padding: 30px 28px;
+        background: linear-gradient(170deg, var(--panel-2), var(--panel));
+      }
+      .plan.popular { border-color: rgba(232, 196, 118, 0.65); box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42); }
+      .plan-tag {
+        position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+        background: var(--gold); color: var(--gold-ink); font-size: 12.5px; font-weight: 800;
+        letter-spacing: 0.05em; text-transform: uppercase; border-radius: 999px; padding: 6px 15px; white-space: nowrap;
+      }
+      .plan h3 { font-family: var(--sans); font-weight: 750; font-size: 20px; margin: 0 0 6px; }
+      .plan .for { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; min-height: 44px; }
+      .price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .price b { font-size: 42px; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+      .price span { color: var(--muted); font-size: 15px; }
+      .price-note { color: var(--gold); font-size: 14px; font-weight: 650; margin: 8px 0 20px; min-height: 22px; }
+      .plan ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 11px; font-size: 15.5px; flex: 1; }
+      .plan li { padding-left: 28px; position: relative; }
+      .plan li svg { position: absolute; left: 0; top: 4px; }
+      .plan .btn { width: 100%; }
+      .pricing-note { text-align: center; color: var(--muted); font-size: 14.5px; max-width: 680px; margin: 30px auto 0; }
+
+      /* Trust boundaries */
+      .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .trust-card { border-radius: 22px; padding: 30px; border: 1px solid var(--line); background: rgba(10, 35, 23, 0.5); }
+      .trust-card.never { border-color: rgba(232, 196, 118, 0.4); }
+      .trust-card h3 { font-family: var(--sans); font-weight: 750; font-size: 20px; margin: 0 0 18px; }
+      .trust-card.never h3 { color: var(--gold); }
+      .trust-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; font-size: 16px; }
+      .trust-card li { padding-left: 32px; position: relative; }
+      .trust-card li svg { position: absolute; left: 0; top: 3px; }
+      .trust-card li b { color: var(--ink); }
+
+      /* FAQ */
+      .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+      .faq details {
+        border: 1px solid var(--line); border-radius: 16px;
+        background: rgba(10, 35, 23, 0.5); padding: 0 24px;
+      }
+      .faq summary {
+        cursor: pointer; font-weight: 700; color: var(--ink); font-size: 17px;
+        padding: 20px 0; min-height: 52px; list-style: none; position: relative; padding-right: 36px;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after {
+        content: "+"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+        font-size: 26px; font-weight: 400; color: var(--mint); line-height: 1;
+      }
+      .faq details[open] summary::after { content: "–"; }
+      .faq details p { margin: 0 0 22px; color: var(--body); font-size: 16px; }
+
+      /* Early access form */
+      .access-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 48px; align-items: start; }
+      .access-copy p { font-size: 17.5px; margin: 0 0 18px; }
+      .access-copy strong { color: var(--ink); }
+      .access-points { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 13px; font-size: 16px; }
+      .access-points li { padding-left: 32px; position: relative; }
+      .access-points li svg { position: absolute; left: 0; top: 3px; }
+      form.access {
+        border: 1px solid var(--line-strong); border-radius: 24px; padding: 30px;
+        background: linear-gradient(165deg, var(--panel-2), var(--panel) 60%);
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.4);
+      }
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .form-field { margin-bottom: 18px; }
+      .form-field label { display: block; font-weight: 650; color: var(--ink); font-size: 15px; margin-bottom: 8px; }
+      .form-field label .opt { color: var(--muted); font-weight: 500; }
+      .form-field input, .form-field select, .form-field textarea {
+        width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+        background: rgba(4, 18, 12, 0.72); border: 1px solid var(--line-strong);
+        border-radius: 12px; padding: 13px 15px; min-height: 52px;
+      }
+      .form-field textarea { min-height: 104px; resize: vertical; }
+      .form-field input::placeholder, .form-field textarea::placeholder { color: #7d9a89; }
+      .form-field [aria-invalid="true"] { border-color: var(--danger); }
+      .error { display: none; color: var(--danger); font-size: 14px; font-weight: 600; margin: 7px 0 0; }
+      .error.show { display: block; }
+      .form-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 6px; }
+      .form-note { font-size: 14px; color: var(--muted); margin: 18px 0 0; }
+      .form-note a { font-weight: 650; }
+      .form-status {
+        display: none; margin-top: 18px; border-radius: 14px; padding: 16px 18px;
+        border: 1px solid var(--line-strong); background: rgba(126, 240, 193, 0.08);
+        font-size: 15px; color: var(--body);
+      }
+      .form-status.show { display: block; }
+      .form-status b { color: var(--mint); }
+
+      footer { border-top: 1px solid var(--line); padding: 44px 0 54px; }
+      .foot-grid { display: flex; flex-wrap: wrap; gap: 26px; justify-content: space-between; align-items: flex-start; }
+      .foot-brand { font-weight: 750; color: var(--ink); font-size: 17px; }
+      .foot-brand small { display: block; color: var(--muted); font-weight: 500; font-size: 13.5px; margin-top: 3px; }
+      .foot-links { display: flex; flex-wrap: wrap; gap: 4px; }
+      .foot-links a { color: var(--body); text-decoration: none; font-size: 15px; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 10px; }
+      .foot-links a:hover { color: var(--mint); }
+      .disclaimer { color: var(--muted); font-size: 13.5px; max-width: 880px; margin: 28px 0 0; line-height: 1.65; }
+
+      @media (max-width: 1020px) {
+        .pain-grid { grid-template-columns: repeat(2, 1fr); }
+        .feature-grid { grid-template-columns: repeat(2, 1fr); }
+        .steps { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 44px; padding: 52px 0 64px; }
+        .model-grid, .access-grid { grid-template-columns: 1fr; gap: 36px; }
+        .price-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+        .plan .for { min-height: 0; }
+        .trust-grid { grid-template-columns: 1fr; }
+        .nav-links { display: none; }
+        section { padding: 64px 0; }
+      }
+      @media (max-width: 560px) {
+        body { font-size: 16.5px; }
+        .wrap { padding: 0 18px; }
+        .nav-inner { padding: 10px 18px; gap: 12px; }
+        .brand small { display: none; }
+        .pain-grid, .feature-grid, .steps, .form-row { grid-template-columns: 1fr; }
+        .dash { padding: 19px; }
+        .dash-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .stat { padding: 11px; }
+        .stat b { font-size: 18px; }
+        .stat span { font-size: 11.5px; }
+        .dash-rows li { align-items: flex-start; }
+        .calc, form.access { padding: 22px 19px; }
+        .num-input { width: 112px; }
+        .hero-ctas .btn { flex: 1 1 100%; }
+        .form-actions .btn { flex: 1 1 100%; }
+        .price b { font-size: 37px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; animation: none !important; }
+        .btn-gold:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Foreign Income Pack by Golden Reserve — home">
+          <svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d2b1d"/><path d="M9 23V9h13v3.4h-9v3h7.6v3.4H13V23z" fill="#7ef0c1"/><circle cx="23" cy="22" r="2.6" fill="#e8c476"/></svg>
+          <span>Foreign Income Pack<small>by Golden Reserve</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#product">Product</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#model">Revenue model</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="btn btn-gold btn-nav" href="#early-access">Early access</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <div class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="pill"><span class="dot" aria-hidden="true"></span> Early-access validation · Built for India-first earners</span>
+            <h1>Every foreign payment, <em>matched</em> to its <span class="gold">proof.</span></h1>
+            <p class="lede">A software-only workspace for Indian freelancers, creators, studios and agencies receiving foreign income. Reconcile invoices to bank credits, track FIRA/e-FIRA proof, see exactly what FX and fees cost you, log crypto receipts — and hand your CA <strong>one clean month-end pack</strong> instead of a folder of screenshots.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-gold" href="#early-access">Join early access</a>
+              <a class="btn btn-ghost" href="#model">See the $1M/month model</a>
+            </div>
+            <ul class="trust-chips">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No custody of funds</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No money movement</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Money stays in your accounts</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>CA-ready exports</li>
+            </ul>
+          </div>
+
+          <div class="dash" role="img" aria-label="Sample dashboard with illustrative data: March pack 86 percent ready, 18 of 21 invoices matched, 3 FIRA documents pending, and 4,280 rupees lost to FX spread and fees.">
+            <div class="dash-head">
+              <div class="dash-title">March month-end pack<small>Studio workspace · USD, EUR &amp; crypto receipts</small></div>
+              <span class="sample-tag">Sample · Illustrative data</span>
+            </div>
+            <div class="dash-stats">
+              <div class="stat"><b>18 / 21</b><span>invoices matched to bank credits</span></div>
+              <div class="stat"><b class="warn">3 pending</b><span>FIRA / e-FIRA proof still to collect</span></div>
+              <div class="stat"><b>₹4,280</b><span>FX spread + fees on $6,240 received</span></div>
+            </div>
+            <div class="readiness">
+              <div class="readiness-row"><span>Pack readiness for your CA</span><b>86%</b></div>
+              <div class="bar" aria-hidden="true"><i style="width:86%"></i></div>
+            </div>
+            <ul class="dash-rows">
+              <li>
+                <div class="who"><b>Design retainer — US client</b><span>$2,400 invoice → ₹2,12,640 bank credit</span></div>
+                <span class="status status-ok">Matched · FIRA in</span>
+              </li>
+              <li>
+                <div class="who"><b>Video project — EU client</b><span>$1,150 invoice → ₹1,01,890 bank credit</span></div>
+                <span class="status status-pending">e-FIRA pending</span>
+              </li>
+              <li>
+                <div class="who"><b>Crypto receipt logged</b><span>Source, wallet ref &amp; INR value recorded</span></div>
+                <span class="status status-ok">Proof attached</span>
+              </li>
+            </ul>
+            <p class="dash-foot">Illustrative sample only — not a live account, and not customer data.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pain + features -->
+      <section id="product">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>The problem isn't earning abroad. It's <em>proving</em> every rupee.</h2>
+            <p>Foreign income arrives through banks, payment platforms and sometimes crypto. The proof lives in five different places — until your CA, your bank or a notice asks for it all at once.</p>
+          </div>
+          <div class="pain-grid">
+            <article class="pain">
+              <span class="num">i.</span>
+              <h3>Credits don't match invoices</h3>
+              <p>Fees and FX spread shave every payment, so the bank credit never equals the invoice — and nobody can say exactly why.</p>
+            </article>
+            <article class="pain">
+              <span class="num">ii.</span>
+              <h3>The FIRA hunt</h3>
+              <p>FIRA/e-FIRA proof gets chased at year-end, months after the money landed, when banks and platforms are slowest to help.</p>
+            </article>
+            <article class="pain">
+              <span class="num">iii.</span>
+              <h3>Screenshots everywhere</h3>
+              <p>Payment confirmations, wallet records and rate screenshots scattered across email, chats and camera rolls.</p>
+            </article>
+            <article class="pain">
+              <span class="num">iv.</span>
+              <h3>CA questions, months later</h3>
+              <p>Your CA asks what a credit was for long after you've forgotten — and reconstruction eats billable days.</p>
+            </article>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature">
+              <div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 00-2 2v14a2 2 0 002 2h3M16 3h3a2 2 0 012 2v14a2 2 0 01-2 2h-3M8 8h8M8 12h8M8 16h5" stroke="#7ef0c1" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <h3>Invoice-to-bank reconciliation</h3>
+              <p>Match every invoice to the bank credit that settled it, with the shortfall explained line by line — platform fee, intermediary charge, FX difference.</p>
+            </article>
+            <article class="feature">
+              <div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4.5M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#7ef0c1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>FIRA / e-FIRA proof checklist</h3>
+              <p>A per-payment checklist of the proof to collect while it's still easy to get, so nothing is discovered missing at filing time.</p>
+            </article>
+            <article class="feature">
+              <div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2" stroke="#7ef0c1" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <h3>FX &amp; fee-loss tracking</h3>
+              <p>See what conversion really costs you each month, per client and per channel — the number that decides whether a payment route is worth it.</p>
+            </article>
+            <article class="feature">
+              <div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#7ef0c1" stroke-width="1.8"/><path d="M12 7v10M15 9.2c-.6-1-1.7-1.4-3-1.4-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.6" stroke="#7ef0c1" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <h3>Crypto-receipt log</h3>
+              <p>Record crypto receipts with source, wallet reference, date and INR value at receipt — a clean log your CA can actually work from. We never hold your coins.</p>
+            </article>
+            <article class="feature">
+              <div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="#7ef0c1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>CA-ready month-end pack</h3>
+              <p>One export per month: matched invoices, credits, proof status, FX/fee summary and crypto log — structured the way a CA reviews it.</p>
+            </article>
+            <article class="feature">
+              <div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2" stroke="#7ef0c1" stroke-width="1.8"/><rect x="13" y="4" width="8" height="16" rx="2" stroke="#7ef0c1" stroke-width="1.8"/></svg></div>
+              <h3>Multi-client, multi-entity</h3>
+              <p>Studios, agencies and CA partners keep every client or entity in its own workspace, with its own pack — no spreadsheet archaeology.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workflow -->
+      <section id="workflow" class="alt">
+        <div class="wrap">
+          <div class="section-head center">
+            <h2>Month-end in four steps, <em>not four days</em></h2>
+            <p>The workflow is deliberately boring. Boring is what survives an audit, a bank query and a CA review.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <h3>Capture the invoice</h3>
+              <p>Log or import each invoice as you raise it — client, currency, amount, due date. Thirty seconds now saves thirty minutes later.</p>
+            </article>
+            <article class="step">
+              <h3>Match the credit</h3>
+              <p>When money lands in your own bank or platform account, match it to the invoice and record fees and the applied FX rate.</p>
+            </article>
+            <article class="step">
+              <h3>Attach the proof</h3>
+              <p>Work the FIRA/e-FIRA checklist per payment and file the documents against the credit they belong to, not in a downloads folder.</p>
+            </article>
+            <article class="step">
+              <h3>Export the pack</h3>
+              <p>Send your CA one month-end pack with everything reconciled and every gap flagged — before they have to ask.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Revenue model -->
+      <section id="model">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>The $1M/month model, <em>shown honestly</em></h2>
+            <p>No revenue screenshots, no invented traction. Here is the actual arithmetic a subscription product like this has to satisfy — try it yourself.</p>
+          </div>
+          <div class="model-grid">
+            <div class="calc">
+              <h3>Revenue-model calculator</h3>
+              <p class="calc-sub">Model assumption: ₹90 = $1. Revenue only — not profit.</p>
+              <div class="scenarios" role="group" aria-label="Example scenarios">
+                <button type="button" class="chip-btn" data-scenario="balanced" aria-pressed="true">Balanced · 30,000 × ₹3,000</button>
+                <button type="button" class="chip-btn" data-scenario="solo" aria-pressed="false">Solo-heavy · 90,000 × ₹1,000</button>
+                <button type="button" class="chip-btn" data-scenario="agency" aria-pressed="false">Agency-heavy · 10,000 × ₹9,000</button>
+              </div>
+
+              <div class="field">
+                <div class="field-row">
+                  <label for="accountsRange">Paying accounts<span class="hint">Businesses on a paid plan</span></label>
+                  <input class="num-input" id="accountsNum" type="number" min="100" max="150000" step="100" value="30000" aria-label="Paying accounts, exact number" />
+                </div>
+                <input type="range" id="accountsRange" min="100" max="150000" step="100" value="30000" />
+              </div>
+              <div class="field">
+                <div class="field-row">
+                  <label for="arpuRange">Blended ARPU (₹/month)<span class="hint">Average revenue per account across plans</span></label>
+                  <input class="num-input" id="arpuNum" type="number" min="500" max="12000" step="50" value="3000" aria-label="Blended ARPU in rupees per month, exact number" />
+                </div>
+                <input type="range" id="arpuRange" min="500" max="12000" step="50" value="3000" />
+              </div>
+              <div class="field">
+                <div class="field-row">
+                  <label for="churnRange">Monthly churn (%)<span class="hint">Share of accounts cancelling each month</span></label>
+                  <input class="num-input" id="churnNum" type="number" min="0" max="10" step="0.1" value="3" aria-label="Monthly churn percentage, exact number" />
+                </div>
+                <input type="range" id="churnRange" min="0" max="10" step="0.1" value="3" />
+              </div>
+
+              <div class="calc-out" aria-live="polite">
+                <p class="equation" id="equation"><b>30,000</b> accounts × <b>₹3,000</b> blended ARPU = <b>₹9,00,00,000</b> / month</p>
+                <div class="mrr-row">
+                  <div class="mrr-box"><b id="mrrInr">₹9.00 crore</b><span>Monthly recurring revenue</span></div>
+                  <div class="mrr-box gold-box"><b id="mrrUsd">$1,000,000</b><span>Per month at ₹90 = $1</span></div>
+                </div>
+                <div class="goal-row"><span>Progress to $1M/month</span><b id="goalPct">100%</b></div>
+                <div class="bar bar-gold" role="progressbar" id="goalBar" aria-label="Progress to one million dollars per month" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="goalFill" style="width:100%"></i></div>
+                <ul class="calc-notes">
+                  <li id="arrNote">Annual run rate at this level: ₹108.00 crore (≈ $12.0M).</li>
+                  <li id="churnNote">At 3.0% monthly churn, ≈900 accounts must be replaced every month just to stand still.</li>
+                  <li>Revenue is not profit: this excludes payment-gateway fees, support, infrastructure, taxes and customer-acquisition cost.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="model-copy">
+              <p><strong>30,000 paying accounts at a ₹3,000 blended ARPU is ₹9 crore a month — about $1M at ₹90 to the dollar.</strong> That is the whole equation. There is no token, no yield, no float, no money movement hiding inside it.</p>
+              <p>The blend is plausible only if the mix works: many Solo accounts at ₹999, a solid Studio tier at ₹2,999, and Agency/CA partners at ₹9,999 who each bring many clients with them. Drag the calculator — a solo-only product needs roughly 90,000 accounts; an agency-led one needs roughly 10,000.</p>
+              <p>What the equation does <strong>not</strong> do is guarantee anything. It says nothing about whether 30,000 businesses will pay, what acquiring them costs, or how long retention holds. Those are earned through distribution, trust and a product that saves real month-end pain — which is exactly what early-access validation is for.</p>
+              <div class="truth-box">
+                <h3>The blunt truth</h3>
+                <p>No website alone generates $1M a month — including this one. A website is a conversion surface. Revenue comes from paying customers who stay. This page exists to test whether that demand is real, at honest prices, before anything bigger is built.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing" class="alt">
+        <div class="wrap">
+          <div class="section-head center">
+            <h2>Priced like a tool, <em>not a tax</em></h2>
+            <p>Early-access pricing for validation. Features and final price are confirmed with you before any payment is ever taken — nothing is charged on this page.</p>
+          </div>
+          <div class="toggle-wrap">
+            <div class="toggle" role="group" aria-label="Billing period">
+              <button type="button" id="billMonthly" aria-pressed="true">Monthly</button>
+              <button type="button" id="billAnnual" aria-pressed="false">Annual <span class="save">· 2 months free</span></button>
+            </div>
+          </div>
+          <div class="price-grid">
+            <article class="plan">
+              <h3>Solo</h3>
+              <p class="for">For freelancers and creators receiving foreign income on their own.</p>
+              <div class="price"><b data-monthly="₹999" data-annual="₹9,990">₹999</b><span data-period>/ month</span></div>
+              <p class="price-note" data-note>&nbsp;</p>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>1 entity workspace</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 25 invoices a month</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Invoice-to-bank reconciliation</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FIRA/e-FIRA proof checklist</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FX &amp; fee-loss summary</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>CA-ready month-end pack</li>
+              </ul>
+              <button type="button" class="btn btn-ghost plan-btn" data-plan="Solo — ₹999/month">Start with Solo</button>
+            </article>
+
+            <article class="plan popular">
+              <span class="plan-tag">Most likely fit</span>
+              <h3>Studio</h3>
+              <p class="for">For studios and small teams billing multiple foreign clients every month.</p>
+              <div class="price"><b data-monthly="₹2,999" data-annual="₹29,990">₹2,999</b><span data-period>/ month</span></div>
+              <p class="price-note" data-note>&nbsp;</p>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 3 entity workspaces</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 100 invoices a month</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Solo</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Crypto-receipt log</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>5 team seats with roles</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Per-client FX/fee reporting</li>
+              </ul>
+              <button type="button" class="btn btn-gold plan-btn" data-plan="Studio — ₹2,999/month">Start with Studio</button>
+            </article>
+
+            <article class="plan">
+              <h3>Agency / CA partner</h3>
+              <p class="for">For agencies and CA firms managing foreign income for many clients.</p>
+              <div class="price"><b data-monthly="₹9,999" data-annual="₹99,990">₹9,999</b><span data-period>/ month</span></div>
+              <p class="price-note" data-note>&nbsp;</p>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 25 client workspaces</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>High-volume invoice reconciliation</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Studio</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Client-wise month-end packs</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Team roles &amp; permissions</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Partner onboarding support</li>
+              </ul>
+              <button type="button" class="btn btn-ghost plan-btn" data-plan="Agency / CA partner — ₹9,999/month">Start as a partner</button>
+            </article>
+          </div>
+          <p class="pricing-note">Annual billing is priced at 10× the monthly rate — two months free. Prices exclude applicable taxes. This is an early-access validation offer: joining the list costs nothing and commits you to nothing.</p>
+        </div>
+      </section>
+
+      <!-- Trust boundaries -->
+      <section id="trust">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Clear boundaries, <em>by design</em></h2>
+            <p>The fastest way to lose trust in finance software is to blur what it is. So here it is, plainly.</p>
+          </div>
+          <div class="trust-grid">
+            <div class="trust-card">
+              <h3>What Foreign Income Pack does</h3>
+              <ul>
+                <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Organises records</b> — invoices, credits, proof documents and receipt logs in one workspace.</span></li>
+                <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Reconciles and flags gaps</b> — unmatched credits, missing FIRA proof, unexplained shortfalls.</span></li>
+                <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Prepares a CA-ready pack</b> — structured exports your CA reviews and files from.</span></li>
+                <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Leaves money where it is</b> — in your own bank, platform and wallet accounts.</span></li>
+              </ul>
+            </div>
+            <div class="trust-card never">
+              <h3>What it never does</h3>
+              <ul>
+                <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#e8c476" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>No custody</b> — it never holds your money, crypto or keys.</span></li>
+                <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#e8c476" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>No money movement</b> — it is not a bank, NBFC, payment aggregator or remittance service.</span></li>
+                <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#e8c476" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>No token, no yield, no returns</b> — nothing here promises investment outcomes of any kind.</span></li>
+                <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#e8c476" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>No tax advice</b> — your CA remains your advisor; this prepares their inputs, not their conclusions.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="alt">
+        <div class="wrap">
+          <div class="section-head center">
+            <h2>Questions, <em>answered straight</em></h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Is this a bank or payment service?</summary>
+              <p>No. Foreign Income Pack is software only. It does not receive, hold, convert or move your money. Your income keeps arriving in your own bank, platform and wallet accounts exactly as it does today — the workspace reconciles the records around it.</p>
+            </details>
+            <details>
+              <summary>What is FIRA / e-FIRA, and why track it?</summary>
+              <p>FIRA (Foreign Inward Remittance Advice) and its electronic form, e-FIRA, are bank-issued proof that foreign money was received in India. They are commonly asked for during tax filing, GST-related documentation and bank queries. Requirements vary by case, so confirm yours with your bank and CA — the checklist simply makes sure the proof is collected per payment, while it's still easy to obtain.</p>
+            </details>
+            <details>
+              <summary>Does it give tax advice?</summary>
+              <p>No. It prepares organised, reconciled records — the inputs your CA works from. Tax treatment, filing positions and compliance decisions remain between you and your CA.</p>
+            </details>
+            <details>
+              <summary>Who is it for?</summary>
+              <p>Indian freelancers, creators, studios and agencies who receive income from foreign clients — through bank transfers, payment platforms, or occasionally crypto — and who currently reconcile it in spreadsheets and screenshots. CA firms managing many such clients are the partner tier.</p>
+            </details>
+            <details>
+              <summary>What about crypto receipts?</summary>
+              <p>The crypto-receipt log records source, wallet reference, date and INR value at receipt so your CA has a clean trail. The product never holds coins or keys, never converts anything, and offers no token or yield.</p>
+            </details>
+            <details>
+              <summary>Will this website generate $1M a month?</summary>
+              <p>Not by itself, and anyone promising that is selling something. The revenue-model section shows the arithmetic honestly: roughly 30,000 paying accounts at a ₹3,000 blended ARPU. Reaching that depends on real demand, distribution, retention and support — which is why this page validates demand first, at ₹0 spend, before anything bigger is built.</p>
+            </details>
+            <details>
+              <summary>What happens when I join early access?</summary>
+              <p>The form prepares a prefilled email in your own mail app, addressed to us. Nothing is sent until you press send. We reply with next steps and validation questions — no payment is taken and you're committed to nothing.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Early access -->
+      <section id="early-access">
+        <div class="wrap access-grid">
+          <div class="access-copy">
+            <h2>Help decide if this <em>deserves to exist</em></h2>
+            <p>Foreign Income Pack is in early-access validation. The honest question isn't whether the page looks good — it's whether month-end foreign-income reconciliation hurts enough that you'd pay ₹999–₹9,999 a month to make it boring.</p>
+            <p>If it does, tell us where it hurts. <strong>Your answer shapes what gets built first.</strong></p>
+            <ul class="access-points">
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No payment, no commitment, no card details</li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Early-access pricing honoured for validation members</li>
+              <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="#7ef0c1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A reply from a human, not a drip campaign</li>
+            </ul>
+          </div>
+
+          <form class="access" id="accessForm" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="fName">Your name</label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" aria-describedby="errName" />
+                <p class="error" id="errName">Please enter your name.</p>
+              </div>
+              <div class="form-field">
+                <label for="fEmail">Work email</label>
+                <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@studio.com" aria-describedby="errEmail" />
+                <p class="error" id="errEmail">Please enter a valid email address.</p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="fRole">I am a…</label>
+                <select id="fRole" name="role" aria-describedby="errRole">
+                  <option value="">Select one</option>
+                  <option>Freelancer</option>
+                  <option>Creator</option>
+                  <option>Studio</option>
+                  <option>Agency</option>
+                  <option>CA / accounting firm</option>
+                  <option>Other</option>
+                </select>
+                <p class="error" id="errRole">Please select what best describes you.</p>
+              </div>
+              <div class="form-field">
+                <label for="fPlan">Plan I'm interested in</label>
+                <select id="fPlan" name="plan">
+                  <option>Solo — ₹999/month</option>
+                  <option selected>Studio — ₹2,999/month</option>
+                  <option>Agency / CA partner — ₹9,999/month</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="fVolume">Monthly foreign receipts <span class="opt">(approx.)</span></label>
+              <select id="fVolume" name="volume">
+                <option value="">Prefer not to say</option>
+                <option>Under ₹1 lakh / month</option>
+                <option>₹1–5 lakh / month</option>
+                <option>₹5–20 lakh / month</option>
+                <option>Over ₹20 lakh / month</option>
+                <option>Across many clients (partner)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fPain">Your biggest month-end pain <span class="opt">(optional, but gold to us)</span></label>
+              <textarea id="fPain" name="pain" placeholder="e.g. Chasing e-FIRA from my bank every quarter, and my CA still asks what half the credits were for…"></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-gold">Prepare my early-access email</button>
+              <button type="button" class="btn btn-ghost" id="copyBtn">Copy my details instead</button>
+            </div>
+            <p class="form-note">This form has no backend. Submitting opens a prefilled email draft in your own mail app, addressed to <a href="mailto:rohanadat4852@gmail.com">rohanadat4852@gmail.com</a> — <strong>nothing is sent until you press send</strong>, and you can edit everything first.</p>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">Foreign Income Pack<small>by Golden Reserve · Early-access validation</small></div>
+          <nav class="foot-links" aria-label="Footer">
+            <a href="#product">Product</a>
+            <a href="#workflow">Workflow</a>
+            <a href="#model">Revenue model</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="mailto:rohanadat4852@gmail.com">rohanadat4852@gmail.com</a>
+          </nav>
+        </div>
+        <p class="disclaimer">Foreign Income Pack is a software concept in early-access validation. It is not a bank, NBFC, payment aggregator, money-transfer or remittance service, and it does not hold custody of funds or crypto, move money, issue any token, or offer yield or investment returns. Nothing on this page is tax, legal or investment advice; consult your CA for your situation. The dashboard shown is a labelled sample with illustrative data. The revenue model is arithmetic under stated assumptions (₹90 = $1), not a forecast or guarantee; revenue excludes gateway fees, support, infrastructure, taxes and acquisition costs.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- Revenue-model calculator ---------- */
+        var FX = 90; /* model assumption: ₹90 = $1 */
+        var inrFmt = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+        var usdFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+
+        var accountsRange = document.getElementById("accountsRange");
+        var accountsNum = document.getElementById("accountsNum");
+        var arpuRange = document.getElementById("arpuRange");
+        var arpuNum = document.getElementById("arpuNum");
+        var churnRange = document.getElementById("churnRange");
+        var churnNum = document.getElementById("churnNum");
+
+        var equation = document.getElementById("equation");
+        var mrrInr = document.getElementById("mrrInr");
+        var mrrUsd = document.getElementById("mrrUsd");
+        var goalPct = document.getElementById("goalPct");
+        var goalBar = document.getElementById("goalBar");
+        var goalFill = document.getElementById("goalFill");
+        var arrNote = document.getElementById("arrNote");
+        var churnNote = document.getElementById("churnNote");
+
+        function clamp(v, min, max) {
+          if (isNaN(v)) return min;
+          return Math.min(max, Math.max(min, v));
+        }
+        function croreText(rupees) {
+          var cr = rupees / 10000000;
+          if (cr >= 1) return "₹" + cr.toFixed(2) + " crore";
+          var lakh = rupees / 100000;
+          if (lakh >= 1) return "₹" + lakh.toFixed(2) + " lakh";
+          return "₹" + inrFmt.format(rupees);
+        }
+
+        function updateCalc() {
+          var accounts = clamp(parseFloat(accountsNum.value), 100, 150000);
+          var arpu = clamp(parseFloat(arpuNum.value), 500, 12000);
+          var churn = clamp(parseFloat(churnNum.value), 0, 10);
+
+          var mrr = accounts * arpu;
+          var usd = mrr / FX;
+          var pct = (usd / 1000000) * 100;
+          var replace = Math.round(accounts * (churn / 100));
+          var arr = mrr * 12;
+
+          equation.innerHTML =
+            "<b>" + inrFmt.format(accounts) + "</b> accounts × <b>₹" + inrFmt.format(arpu) +
+            "</b> blended ARPU = <b>₹" + inrFmt.format(mrr) + "</b> / month";
+          mrrInr.textContent = croreText(mrr);
+          mrrUsd.textContent = "$" + usdFmt.format(usd);
+          goalPct.textContent = (pct >= 100 ? Math.round(pct) : pct.toFixed(1)) + "%";
+          var fill = Math.min(100, pct);
+          goalFill.style.width = fill + "%";
+          goalBar.setAttribute("aria-valuenow", String(Math.round(fill)));
+          arrNote.textContent =
+            "Annual run rate at this level: " + croreText(arr) +
+            " (≈ $" + (arr / FX / 1000000).toFixed(1) + "M).";
+          churnNote.textContent =
+            "At " + churn.toFixed(1) + "% monthly churn, ≈" + inrFmt.format(replace) +
+            " accounts must be replaced every month just to stand still.";
+        }
+
+        function syncPair(range, num, after) {
+          range.addEventListener("input", function () {
+            num.value = range.value;
+            clearScenarios();
+            updateCalc();
+          });
+          num.addEventListener("input", function () {
+            var v = parseFloat(num.value);
+            if (!isNaN(v)) range.value = String(clamp(v, parseFloat(range.min), parseFloat(range.max)));
+            clearScenarios();
+            updateCalc();
+          });
+          num.addEventListener("change", function () {
+            var v = clamp(parseFloat(num.value), parseFloat(range.min), parseFloat(range.max));
+            num.value = String(v);
+            range.value = String(v);
+            updateCalc();
+          });
+          if (after) after();
+        }
+        syncPair(accountsRange, accountsNum);
+        syncPair(arpuRange, arpuNum);
+        syncPair(churnRange, churnNum);
+
+        var scenarioBtns = Array.prototype.slice.call(document.querySelectorAll("[data-scenario]"));
+        var scenarios = {
+          balanced: { accounts: 30000, arpu: 3000, churn: 3 },
+          solo: { accounts: 90000, arpu: 1000, churn: 4 },
+          agency: { accounts: 10000, arpu: 9000, churn: 2 }
+        };
+        function clearScenarios() {
+          scenarioBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+        }
+        scenarioBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var s = scenarios[btn.getAttribute("data-scenario")];
+            if (!s) return;
+            accountsRange.value = accountsNum.value = String(s.accounts);
+            arpuRange.value = arpuNum.value = String(s.arpu);
+            churnRange.value = churnNum.value = String(s.churn);
+            clearScenarios();
+            btn.setAttribute("aria-pressed", "true");
+            updateCalc();
+          });
+        });
+        updateCalc();
+
+        /* ---------- Pricing toggle ---------- */
+        var billMonthly = document.getElementById("billMonthly");
+        var billAnnual = document.getElementById("billAnnual");
+        var annualNotes = {
+          "₹9,990": "₹9,990/year · 2 months free vs monthly",
+          "₹29,990": "₹29,990/year · 2 months free vs monthly",
+          "₹99,990": "₹99,990/year · 2 months free vs monthly"
+        };
+        function setBilling(annual) {
+          billMonthly.setAttribute("aria-pressed", String(!annual));
+          billAnnual.setAttribute("aria-pressed", String(annual));
+          document.querySelectorAll(".plan").forEach(function (plan) {
+            var priceEl = plan.querySelector("[data-monthly]");
+            var periodEl = plan.querySelector("[data-period]");
+            var noteEl = plan.querySelector("[data-note]");
+            if (annual) {
+              priceEl.textContent = priceEl.getAttribute("data-annual");
+              periodEl.textContent = "/ year";
+              noteEl.textContent = annualNotes[priceEl.getAttribute("data-annual")] || "";
+            } else {
+              priceEl.textContent = priceEl.getAttribute("data-monthly");
+              periodEl.textContent = "/ month";
+              noteEl.innerHTML = "&nbsp;";
+            }
+          });
+        }
+        billMonthly.addEventListener("click", function () { setBilling(false); });
+        billAnnual.addEventListener("click", function () { setBilling(true); });
+
+        /* ---------- Plan buttons preselect the form ---------- */
+        var planSelect = document.getElementById("fPlan");
+        var accessSection = document.getElementById("early-access");
+        var nameInput = document.getElementById("fName");
+        document.querySelectorAll(".plan-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var plan = btn.getAttribute("data-plan");
+            for (var i = 0; i < planSelect.options.length; i++) {
+              if (planSelect.options[i].text === plan) { planSelect.selectedIndex = i; break; }
+            }
+            accessSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+            window.setTimeout(function () { nameInput.focus({ preventScroll: true }); }, reducedMotion ? 60 : 650);
+          });
+        });
+
+        /* ---------- Early-access form: validation + email draft ---------- */
+        var form = document.getElementById("accessForm");
+        var emailInput = document.getElementById("fEmail");
+        var roleSelect = document.getElementById("fRole");
+        var volumeSelect = document.getElementById("fVolume");
+        var painInput = document.getElementById("fPain");
+        var status = document.getElementById("formStatus");
+        var copyBtn = document.getElementById("copyBtn");
+
+        var fields = [
+          { el: nameInput, err: document.getElementById("errName"),
+            valid: function () { return nameInput.value.trim().length >= 2; } },
+          { el: emailInput, err: document.getElementById("errEmail"),
+            valid: function () { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailInput.value.trim()); } },
+          { el: roleSelect, err: document.getElementById("errRole"),
+            valid: function () { return roleSelect.value !== ""; } }
+        ];
+        fields.forEach(function (f) {
+          f.el.addEventListener("input", function () { markField(f, true); });
+          f.el.addEventListener("change", function () { markField(f, true); });
+        });
+        function markField(f, onlyClear) {
+          var ok = f.valid();
+          if (ok || !onlyClear) {
+            f.err.classList.toggle("show", !ok);
+            f.el.setAttribute("aria-invalid", String(!ok));
+          }
+          return ok;
+        }
+        function validate() {
+          var firstBad = null;
+          fields.forEach(function (f) {
+            if (!markField(f, false) && !firstBad) firstBad = f.el;
+          });
+          if (firstBad) {
+            status.className = "form-status show";
+            status.innerHTML = "<b>Almost there.</b> Please fix the highlighted fields, then try again.";
+            firstBad.focus();
+            return false;
+          }
+          return true;
+        }
+        function detailsText() {
+          var lines = [
+            "Hi Rohan,",
+            "",
+            "I'd like early access to Foreign Income Pack.",
+            "",
+            "Name: " + nameInput.value.trim(),
+            "Email: " + emailInput.value.trim(),
+            "I am a: " + roleSelect.value,
+            "Plan interested in: " + planSelect.value
+          ];
+          if (volumeSelect.value) lines.push("Monthly foreign receipts: " + volumeSelect.value);
+          if (painInput.value.trim()) lines.push("", "My biggest month-end pain:", painInput.value.trim());
+          lines.push("", "Thanks!");
+          return lines.join("\n");
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!validate()) return;
+          var subject = "Foreign Income Pack early access — " + nameInput.value.trim() +
+            " (" + planSelect.value.split(" — ")[0] + ")";
+          var href = "mailto:rohanadat4852@gmail.com" +
+            "?subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(detailsText());
+          status.className = "form-status show";
+          status.innerHTML = "<b>Your email draft is ready.</b> Your mail app should open with everything prefilled, addressed to rohanadat4852@gmail.com. Nothing has been sent yet — review it, edit anything, and press send when you're happy. If no mail app opened, use “Copy my details instead” and paste it into any email.";
+          var draftLink = document.createElement("a");
+          draftLink.href = href;
+          document.body.appendChild(draftLink);
+          draftLink.click();
+          document.body.removeChild(draftLink);
+        });
+
+        copyBtn.addEventListener("click", function () {
+          if (!validate()) return;
+          var text = "To: rohanadat4852@gmail.com\nSubject: Foreign Income Pack early access — " +
+            nameInput.value.trim() + "\n\n" + detailsText();
+          function done() {
+            status.className = "form-status show";
+            status.innerHTML = "<b>Copied.</b> Paste it into any email addressed to rohanadat4852@gmail.com and send when ready — nothing is sent until you do.";
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch (err) {
+              status.className = "form-status show";
+              status.innerHTML = "<b>Copy didn't work in this browser.</b> Email <a href=\"mailto:rohanadat4852@gmail.com\">rohanadat4852@gmail.com</a> directly with your name, role and plan of interest.";
+            }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
